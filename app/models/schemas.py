@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Dict
+from typing import List, Dict, Optional
 
 class TextInput(BaseModel):
     text: str = Field(..., min_length=1, description="Text to analyze")
@@ -29,3 +29,22 @@ class CombinedAnalysisResult(BaseModel):
     emotion: EmotionResult
     sentiment: SentimentResult
     entities: EntityResult
+
+class Relationship(BaseModel):
+    subject: str
+    relation: str
+    object: str
+    confidence: float
+
+class RelationshipResult(BaseModel):
+    relationships: List[Relationship]
+    relationship_count: int
+    dependency_tree: Optional[str] = None
+
+# Update CombinedAnalysisResult to include relationships
+class CombinedAnalysisResult(BaseModel):
+    text: str
+    emotion: EmotionResult
+    sentiment: SentimentResult
+    entities: EntityResult
+    relationships: RelationshipResult
